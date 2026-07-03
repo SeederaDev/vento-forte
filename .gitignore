@@ -10,3 +10,10 @@ Thumbs.db
 
 # Config locale Claude Code — non versionare
 .claude/
+
+# Password del pannello admin (segreto) — mai versionare
+data/admin_pass.php
+
+# Foto eventi caricate dal cliente (contenuti live del sito)
+assets/img/eventi/*
+!assets/img/eventi/.htaccess
