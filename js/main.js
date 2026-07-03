@@ -163,3 +163,37 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 })();
+
+/* ================= COOKIE CONSENT BAR ================= */
+(() => {
+  const KEY = 'vf_cookie_consent';
+  let choice;
+  try { choice = localStorage.getItem(KEY); } catch (e) { choice = null; }
+  if (choice === 'accepted' || choice === 'rejected') return;
+
+  const bar = document.createElement('div');
+  bar.className = 'cookie-bar';
+  bar.setAttribute('role', 'dialog');
+  bar.setAttribute('aria-live', 'polite');
+  bar.setAttribute('aria-label', 'Informativa sui cookie');
+  bar.innerHTML =
+    '<p class="cookie-bar__text">Usiamo cookie tecnici necessari al funzionamento del sito e, previo consenso, cookie di terze parti (statistiche e social). ' +
+    'Puoi accettare o rifiutare i cookie non essenziali. Maggiori dettagli nella <a href="cookie.html">Cookie Policy</a>.</p>' +
+    '<div class="cookie-bar__actions">' +
+    '<button type="button" class="btn btn--ghost-light cookie-bar__btn" data-cc="rejected">Rifiuta</button>' +
+    '<button type="button" class="btn btn--yellow cookie-bar__btn" data-cc="accepted">Accetta</button>' +
+    '</div>';
+
+  const save = (val) => {
+    try { localStorage.setItem(KEY, val); } catch (e) {}
+    bar.classList.remove('is-open');
+    setTimeout(() => bar.remove(), 300);
+  };
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cc]');
+    if (b) save(b.getAttribute('data-cc'));
+  });
+
+  document.body.appendChild(bar);
+  requestAnimationFrame(() => bar.classList.add('is-open'));
+})();

@@ -467,3 +467,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 @media (min-width:901px){
   .burger{display:none}
 }
+
+/* ===================== COOKIE CONSENT BAR ===================== */
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:var(--ink);color:#fff;
+  padding:18px 22px;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  box-shadow:0 -8px 30px rgba(0,0,0,.28);transform:translateY(110%);transition:transform .35s var(--ease)}
+.cookie-bar.is-open{transform:translateY(0)}
+.cookie-bar__text{font-size:14px;line-height:1.55;color:rgba(255,255,255,.85);max-width:760px;margin:0}
+.cookie-bar__text a{color:var(--yellow);text-decoration:underline}
+.cookie-bar__actions{display:flex;gap:12px;flex:0 0 auto}
+.cookie-bar__btn{font-size:14px;padding:10px 22px}
+@media (max-width:640px){
+  .cookie-bar{gap:14px;padding:16px}
+  .cookie-bar__actions{width:100%;justify-content:center}
+  .cookie-bar__btn{flex:1 1 auto}
+}
