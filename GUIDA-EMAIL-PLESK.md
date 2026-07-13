@@ -29,20 +29,37 @@ httpdocs/
 
 ---
 
-## 2. Imposta gli indirizzi email
+## 2. Imposta gli indirizzi email e l'SMTP
 
-Apri `php/config.php` (in Plesk: **File Manager** → matita per modificare) e cambia i 4 valori:
+Apri `php/config.php` (in Plesk: **File Manager** → matita per modificare).
+
+**Destinatari e mittente:**
 
 ```php
 'to'            => 'direzione@parcoventoforte.it',   // dove arrivano le richieste negozio
 'newsletter_to' => 'direzione@parcoventoforte.it',   // dove arrivano le iscrizioni newsletter
-'from'          => 'noreply@parcoventoforte.it',     // MITTENTE: deve essere @parcoventoforte.it
+'from'          => 'info@parcoventoforte.it',        // MITTENTE: coincide con l'utenza SMTP
 'from_name'     => 'Parco Commerciale VentoForte',
 ```
 
-**Importante sul mittente (`from`):** deve essere un indirizzo del **tuo dominio**
-`parcoventoforte.it`. Se metti una Gmail o un dominio diverso, le mail finiscono nello spam
-o vengono rifiutate.
+**Invio via SMTP autenticato (attivo):** le email vengono spedite tramite il server di
+posta con autenticazione utente/password. È il metodo più affidabile per il recapito.
+
+```php
+'smtp_enabled'  => true,
+'smtp_host'     => 'mail.parcoventoforte.it',   // su Plesk di solito mail.<tuodominio>
+'smtp_port'     => 465,                          // 465 = SSL, 587 = STARTTLS
+'smtp_secure'   => 'ssl',                        // 'ssl' | 'tls' | '' (nessuna)
+'smtp_user'     => 'info@parcoventoforte.it',    // casella creata in Plesk → Posta
+'smtp_pass'     => 'parcoventoforte1',
+```
+
+**Importante sul mittente (`from`):** con l'SMTP autenticato deve **coincidere** con
+`smtp_user` (`info@parcoventoforte.it`). Se non coincidono, il server può rifiutare la mail.
+
+> Se `smtp_host` non fosse `mail.parcoventoforte.it`, trovi il nome esatto in
+> Plesk → **Posta** → *Impostazioni di connessione client* (server posta in uscita).
+> Se l'SMTP dovesse fallire, lo script ripiega automaticamente sulla funzione `mail()`.
 
 ---
 
@@ -51,8 +68,9 @@ o vengono rifiutate.
 In Plesk → **Posta** → *Crea indirizzo email*:
 
 1. `direzione@parcoventoforte.it` — la casella dove **leggerai** le richieste.
-2. `noreply@parcoventoforte.it` — la casella mittente (puoi anche non leggerla mai, ma deve
-   esistere perché il server la riconosca come propria).
+2. `info@parcoventoforte.it` — la casella **mittente** usata per l'SMTP: deve esistere e
+   avere la password impostata in `config.php` (`smtp_pass`), perché lo script si autentica
+   con queste credenziali per spedire.
 
 Plesk configura in automatico SPF e DKIM per il dominio: è ciò che fa arrivare le mail
 nella posta in arrivo e non nello spam.
@@ -88,14 +106,19 @@ La lista newsletter è qui: ti basta scaricare `newsletter.log` quando vuoi.
 1. **Controlla lo spam** della casella `direzione@parcoventoforte.it`.
 2. In Plesk → **Posta → Impostazioni del servizio di posta**: verifica che l'invio sia
    attivo e che il dominio usi il mail server locale.
-3. Verifica che `noreply@parcoventoforte.it` **esista** come casella (punto 3).
+3. Verifica che `info@parcoventoforte.it` **esista** come casella e che la password in
+   `config.php` (`smtp_pass`) sia corretta (punto 3).
 4. Controlla che la cartella `php/_data` sia scrivibile (permessi 755/775). Se il log si
    crea, PHP gira correttamente: il problema è solo di consegna posta.
+5. **SMTP:** se l'invio non parte, controlla `smtp_host`/`smtp_port`/`smtp_secure` in
+   `config.php`. Gli errori SMTP vengono registrati nel log degli errori PHP del dominio
+   (in Plesk → **Log**). Prova la coppia alternativa porta 587 + `'smtp_secure' => 'tls'`
+   se la 465/SSL non funziona.
 
-### Opzione più robusta (SMTP)
-Se il provider blocca la funzione `mail()`, si può passare all'invio via **SMTP
-autenticato** (con le credenziali della casella Plesk). È una modifica di pochi minuti:
-fammelo sapere e ti preparo la versione SMTP di `lib.php`.
+### Come funziona l'invio (SMTP)
+Le mail vengono spedite via **SMTP autenticato** (`smtp_enabled => true` in `config.php`)
+usando le credenziali della casella `info@parcoventoforte.it`. Se il server SMTP non è
+raggiungibile, lo script ripiega automaticamente sulla funzione `mail()` di PHP.
 
 ---
 
