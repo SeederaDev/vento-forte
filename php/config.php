@@ -27,17 +27,19 @@ return [
        ----------------------------------------------------------------- */
     'smtp_enabled'   => true,
 
-    // Host del server di posta. Su Plesk di solito è mail.<tuodominio>.
-    'smtp_host'      => 'mail.parcoventoforte.it',
+    // Host del server di posta in uscita di Register.it (piattaforma securemail).
+    // Parametri ufficiali: https://www.register.it/assistenza/parametri-email/
+    'smtp_host'      => 'authsmtp.securemail.pro',
 
     // Porta e sicurezza:
-    //   465 + 'ssl'      → connessione cifrata implicita (consigliata)
-    //   587 + 'tls'      → STARTTLS
+    //   465 + 'ssl'      → connessione cifrata implicita (Register.it, consigliata)
+    //   587 + 'tls'      → STARTTLS (alternativa)
     //   25  + '' (vuoto) → nessuna cifratura (sconsigliato)
     'smtp_port'      => 465,
     'smtp_secure'    => 'ssl',
 
-    // Credenziali della casella (create in Plesk → Posta).
+    // Credenziali della casella Register.it:
+    // username = indirizzo email completo, password = password della casella.
     'smtp_user'      => 'info@parcoventoforte.it',
     'smtp_pass'      => 'parcoventoforte1',
 

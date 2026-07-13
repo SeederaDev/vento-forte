@@ -42,38 +42,41 @@ Apri `php/config.php` (in Plesk: **File Manager** → matita per modificare).
 'from_name'     => 'Parco Commerciale VentoForte',
 ```
 
-**Invio via SMTP autenticato (attivo):** le email vengono spedite tramite il server di
-posta con autenticazione utente/password. È il metodo più affidabile per il recapito.
+**Invio via SMTP autenticato (attivo) — Register.it:** le email vengono spedite tramite il
+server di posta in uscita di Register.it con autenticazione utente/password. È il metodo più
+affidabile per il recapito.
 
 ```php
 'smtp_enabled'  => true,
-'smtp_host'     => 'mail.parcoventoforte.it',   // su Plesk di solito mail.<tuodominio>
-'smtp_port'     => 465,                          // 465 = SSL, 587 = STARTTLS
+'smtp_host'     => 'authsmtp.securemail.pro',    // server SMTP Register.it
+'smtp_port'     => 465,                          // 465 = SSL (Register.it), 587 = STARTTLS
 'smtp_secure'   => 'ssl',                        // 'ssl' | 'tls' | '' (nessuna)
-'smtp_user'     => 'info@parcoventoforte.it',    // casella creata in Plesk → Posta
-'smtp_pass'     => 'parcoventoforte1',
+'smtp_user'     => 'info@parcoventoforte.it',    // indirizzo email completo
+'smtp_pass'     => 'parcoventoforte1',            // password della casella Register.it
 ```
+
+Parametri ufficiali Register.it: <https://www.register.it/assistenza/parametri-email/>
+(posta in uscita SSL: `authsmtp.securemail.pro`, porta 465, username = indirizzo completo).
 
 **Importante sul mittente (`from`):** con l'SMTP autenticato deve **coincidere** con
 `smtp_user` (`info@parcoventoforte.it`). Se non coincidono, il server può rifiutare la mail.
 
-> Se `smtp_host` non fosse `mail.parcoventoforte.it`, trovi il nome esatto in
-> Plesk → **Posta** → *Impostazioni di connessione client* (server posta in uscita).
+> Se l'invio con 465/SSL non funzionasse, prova la porta `587` con `'smtp_secure' => 'tls'`.
 > Se l'SMTP dovesse fallire, lo script ripiega automaticamente sulla funzione `mail()`.
 
 ---
 
-## 3. Crea le caselle in Plesk
+## 3. Le caselle su Register.it
 
-In Plesk → **Posta** → *Crea indirizzo email*:
+Nel pannello Register.it, sezione **Email**, devono esistere:
 
 1. `direzione@parcoventoforte.it` — la casella dove **leggerai** le richieste.
-2. `info@parcoventoforte.it` — la casella **mittente** usata per l'SMTP: deve esistere e
-   avere la password impostata in `config.php` (`smtp_pass`), perché lo script si autentica
-   con queste credenziali per spedire.
+2. `info@parcoventoforte.it` — la casella **mittente** usata per l'SMTP: la password
+   impostata in `config.php` (`smtp_pass`) deve essere quella della casella, perché lo
+   script si autentica con queste credenziali per spedire.
 
-Plesk configura in automatico SPF e DKIM per il dominio: è ciò che fa arrivare le mail
-nella posta in arrivo e non nello spam.
+Register.it gestisce SPF/DKIM del dominio: è ciò che fa arrivare le mail nella posta in
+arrivo e non nello spam.
 
 ---
 
@@ -104,10 +107,10 @@ La lista newsletter è qui: ti basta scaricare `newsletter.log` quando vuoi.
 ## 6. Se le email NON arrivano
 
 1. **Controlla lo spam** della casella `direzione@parcoventoforte.it`.
-2. In Plesk → **Posta → Impostazioni del servizio di posta**: verifica che l'invio sia
-   attivo e che il dominio usi il mail server locale.
+2. Verifica su Register.it che la casella `info@parcoventoforte.it` sia attiva e che l'invio
+   SMTP autenticato sia abilitato per il dominio.
 3. Verifica che `info@parcoventoforte.it` **esista** come casella e che la password in
-   `config.php` (`smtp_pass`) sia corretta (punto 3).
+   `config.php` (`smtp_pass`) sia quella corretta della casella (punto 3).
 4. Controlla che la cartella `php/_data` sia scrivibile (permessi 755/775). Se il log si
    crea, PHP gira correttamente: il problema è solo di consegna posta.
 5. **SMTP:** se l'invio non parte, controlla `smtp_host`/`smtp_port`/`smtp_secure` in
