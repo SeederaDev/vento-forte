@@ -1,0 +1,105 @@
+.acqua-sapone-logo {
+  width: min(100%, 352px);
+  aspect-ratio: 384 / 136;
+  /* L’inquadratura riprende il logo da un solo pannello della locandina. */
+  background: #fdfcfb url('../assets/img/acqua-sapone-locandina.webp') 4.348% 7.418% / 243.75% auto no-repeat;
+}
+
+.acqua-sapone-art {
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: #009fd4;
+}
+
+.acqua-sapone-art .acqua-sapone-logo {
+  border-radius: 12px;
+}
+
+.acqua-sapone-art--opening {
+  background: linear-gradient(160deg, #e40076 0 74%, #009fd4 74%);
+}
+
+.acqua-sapone-art--store {
+  position: absolute;
+  inset: 0 0 96px;
+}
+
+.visit-card--acqua-sapone {
+  background: #009fd4;
+}
+
+.brand-card--acqua-sapone {
+  padding: 10px;
+}
+
+.acqua-sapone-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  align-items: center;
+  gap: clamp(32px, 7vw, 100px);
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.acqua-sapone-hero {
+  padding: clamp(48px, 7vw, 100px) 0;
+  background: var(--cream);
+}
+
+.acqua-sapone-copy {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+
+.acqua-sapone-copy .section-title {
+  font-size: clamp(36px, 5vw, 68px);
+}
+
+.acqua-sapone-copy .eyebrow-tag {
+  margin-bottom: 0;
+}
+
+.acqua-sapone-poster {
+  width: 100%;
+  aspect-ratio: 1 / 2;
+  border-radius: var(--radius);
+  background: #009fd4 url('../assets/img/acqua-sapone-locandina.webp') left top / auto 100% no-repeat;
+  justify-self: center;
+}
+
+.acqua-sapone-store-logo {
+  min-height: 220px;
+  border-radius: var(--radius);
+}
+
+.acqua-sapone-promo {
+  padding: 18px 22px;
+  border-left: 4px solid #e40076;
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.acqua-sapone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 760px) {
+  .acqua-sapone-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .acqua-sapone-poster {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-card--acqua-sapone {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+  }
+}

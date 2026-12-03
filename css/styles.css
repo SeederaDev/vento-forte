@@ -488,7 +488,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .events-section__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 .events-section__head .section-title{font-size:clamp(30px,3.6vw,50px)}
 .events-section__head .muted{margin-top:8px}
-.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:26px}
 .events-grid .event-card{flex:none;width:auto}
 @media (max-width:640px){
   .events-section{padding:60px 0}
