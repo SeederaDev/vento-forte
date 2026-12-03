@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/styles.css?v=5" />
+<link rel="stylesheet" href="css/styles.css?v=6" />
+<link rel="stylesheet" href="css/acqua-sapone.css" />
 </head>
 <body>
 
@@ -65,8 +66,8 @@
   </div>
 </section>
 
-<!-- ================= EVENTI (dinamica — gestita da /admin) ================= -->
-<section class="events-section" id="eventi" hidden>
+<!-- ================= EVENTI E NOVITÀ ================= -->
+<section class="events-section" id="eventi">
   <div class="container">
     <div class="events-section__head reveal">
       <div>
@@ -75,7 +76,20 @@
       </div>
       <a href="#newsletter" class="btn btn--ghost-dark">Iscriviti alla Newsletter</a>
     </div>
-    <div class="events-grid" id="eventiGrid"></div>
+    <div class="events-grid" id="eventiGrid">
+      <article class="event-card">
+        <div class="event-card__img acqua-sapone-art acqua-sapone-art--opening">
+          <div class="acqua-sapone-logo" aria-hidden="true"></div>
+          <span class="cat-tag">Nuova apertura</span>
+        </div>
+        <div class="event-card__body">
+          <time class="date" datetime="2026-12-07">Lunedì 7 dicembre 2026</time>
+          <h3>Acqua &amp; Sapone apre a VentoForte</h3>
+          <p>Il giorno dell’apertura, un omaggio a tutti i clienti a fronte di un acquisto.</p>
+          <a href="apertura-acqua-sapone.html" class="btn btn--ghost-dark btn--sm">Scopri i dettagli <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -180,6 +194,18 @@
           <a href="greenkart.html" class="arrow-btn" aria-label="Scopri Green Kart">↗</a>
         </div>
       </article>
+      <article class="visit-card visit-card--acqua-sapone reveal">
+        <div class="acqua-sapone-art acqua-sapone-art--store">
+          <div class="acqua-sapone-logo" aria-hidden="true"></div>
+        </div>
+        <div class="visit-card__panel">
+          <div>
+            <h3>Acqua &amp; Sapone</h3>
+            <p>Prodotti per la cura della persona e della casa.</p>
+          </div>
+          <a href="acqua-sapone.html" class="arrow-btn" aria-label="Scopri Acqua &amp; Sapone">↗</a>
+        </div>
+      </article>
     </div>
   </div>
 
@@ -240,6 +266,9 @@
       <div class="brand-card">
         <img src="assets/logos/brand-greenkart.jpg" alt="Green Kart" />
       </div>
+      <a href="acqua-sapone.html" class="brand-card brand-card--acqua-sapone" aria-label="Acqua &amp; Sapone">
+        <div class="acqua-sapone-logo" aria-hidden="true"></div>
+      </a>
     </div>
   </div>
 </section>
@@ -420,6 +449,7 @@
         <li><a href="#">Santangelo</a></li>
         <li><a href="#">Intelligent Store</a></li>
         <li><a href="greenkart.html">Green Kart</a></li>
+        <li><a href="acqua-sapone.html">Acqua &amp; Sapone</a></li>
       </ul>
     </div>
     <div class="footer__col">
@@ -469,6 +499,6 @@
 </div>
 
 <script src="js/main.js"></script>
-<script src="js/eventi.js"></script>
+<script src="js/eventi.js?v=2"></script>
 </body>
 </html>
