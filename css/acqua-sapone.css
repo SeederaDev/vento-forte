@@ -127,8 +127,8 @@
   background: #009fd4;
 }
 
-.brand-card--acqua-sapone {
-  padding: 10px;
+.brand-card--acqua-sapone .acqua-sapone-logo {
+  width: 100%;
 }
 
 .acqua-sapone-layout {
@@ -206,7 +206,7 @@
 
 @media (max-width: 520px) {
   .brand-card--acqua-sapone {
-    grid-column: span 2;
+    flex-basis: 76%;
     aspect-ratio: 2 / 1;
   }
 }
