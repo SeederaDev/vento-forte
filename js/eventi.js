@@ -1,14 +1,11 @@
 /* ==========================================================================
-   EVENTI — carica gli eventi da data/eventi.json e disegna le card in home.
-   La sezione (#eventi) è nascosta finché non ci sono eventi da mostrare.
-   I dati sono gestiti dal cliente tramite il pannello /admin.
+   EVENTI — aggiunge in home gli eventi gestiti dal pannello /admin.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var section = document.getElementById('eventi');
   var grid = document.getElementById('eventiGrid');
-  if (!section || !grid) return;
+  if (!grid) return;
 
   var CAL_ICON =
     '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
@@ -65,12 +62,10 @@
   fetch('data/eventi.json', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (list) {
-      if (!Array.isArray(list) || list.length === 0) return; // sezione resta nascosta
-      grid.innerHTML = '';
+      if (!Array.isArray(list)) return;
       list.forEach(function (ev) {
         if (ev && ev.titolo) grid.appendChild(card(ev));
       });
-      if (grid.children.length) section.hidden = false;
     })
-    .catch(function () { /* nessun evento / file assente: sezione nascosta */ });
+    .catch(function () { /* Le novità presenti nella pagina restano visibili. */ });
 })();
