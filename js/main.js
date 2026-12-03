@@ -1,4 +1,36 @@
 /* City Plaza clone — interactions */
+/* ---------- orari del parco durante le festività ---------- */
+(() => {
+  const oggi = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Europe/Rome',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+  const parti = Object.fromEntries(oggi.map(({ type, value }) => [type, value]));
+  const data = `${parti.year}-${parti.month}-${parti.day}`;
+  // Mantieni queste date allineate all'avviso statico nella home.
+  const giorniConOrariSpeciali = {
+    '2026-12-24': 'Oggi: 9:00–19:00',
+    '2026-12-25': 'Oggi: parco chiuso',
+    '2026-12-31': 'Oggi: 9:00–19:00',
+    '2027-01-01': 'Oggi: parco chiuso'
+  };
+  const orari = document.querySelector('[data-orari-centro]');
+  const avviso = document.getElementById('orari-festivi');
+  if (data > '2027-01-01') {
+    if (avviso) avviso.hidden = true;
+    if (orari) {
+      orari.textContent = 'Orari ordinari 9:00–20:30';
+      orari.href = avviso ? '#orari-centro' : 'index.html#orari-centro';
+    }
+  } else if (orari && giorniConOrariSpeciali[data]) {
+    const testo = giorniConOrariSpeciali[data];
+    orari.textContent = testo;
+    if (testo === 'Oggi: parco chiuso') orari.dataset.stato = 'chiuso';
+  }
+})();
+
 (function () {
   'use strict';
 

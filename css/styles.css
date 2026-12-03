@@ -88,8 +88,28 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 
 /* ===================== TOP BAR ===================== */
 .topbar{background:var(--yellow);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.02em}
-.topbar__inner{display:flex;align-items:center;justify-content:center;gap:10px;height:38px}
-.topbar__dot{width:8px;height:8px;border-radius:50%;background:var(--ink);display:inline-block}
+.topbar__inner{display:flex;align-items:center;justify-content:center;gap:10px;min-height:38px;padding-block:6px}
+.topbar__dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--ink);display:inline-block}
+.topbar__hours{text-decoration:underline;text-underline-offset:.2em}
+.topbar__hours[data-stato="chiuso"]{background:var(--ink);color:var(--white);border-radius:4px;padding:1px 5px}
+
+/* ===================== ORARI FESTIVI ===================== */
+.holiday-hours{background:var(--cream);padding-block:18px;border-bottom:1px solid var(--line);scroll-margin-top:84px}
+.holiday-hours[hidden]{display:none}
+.holiday-hours__inner{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px 20px}
+.holiday-hours h2{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,2.4vw,32px);line-height:1.12}
+.holiday-hours__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.holiday-hours__grid li{padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);line-height:1.3}
+.holiday-hours__grid time{display:block;font-size:13px;font-weight:600}
+.holiday-hours__grid strong{display:block;margin-top:3px;font-size:15px}
+.holiday-hours__grid .holiday-hours__closed{background:var(--ink);color:var(--white)}
+#orari-centro{scroll-margin-top:84px}
+@media (max-width:900px){
+  .holiday-hours__inner{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .holiday-hours__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* ===================== HEADER ===================== */
 .header{
