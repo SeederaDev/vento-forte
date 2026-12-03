@@ -20,6 +20,83 @@
   background: linear-gradient(160deg, #e40076 0 74%, #009fd4 74%);
 }
 
+/* Richiamo e notizia in evidenza: solo nella home. */
+.acqua-sapone-hero-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--yellow);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.events-grid .event-card--acqua-sapone {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgb(19 18 17 / 8%);
+  scroll-margin-top: 90px;
+}
+
+.event-card--acqua-sapone .event-card__img {
+  height: auto;
+  min-height: clamp(200px, 26vw, 350px);
+  padding: clamp(20px, 4vw, 50px);
+}
+
+.event-card--acqua-sapone .acqua-sapone-logo {
+  width: min(100%, 440px);
+}
+
+.event-card--acqua-sapone .event-card__body {
+  justify-content: center;
+  padding: clamp(22px, 4vw, 52px);
+}
+
+.event-card--acqua-sapone .eyebrow-tag {
+  margin-bottom: 0;
+}
+
+.event-card--acqua-sapone .date {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.event-card--acqua-sapone h3 {
+  flex: none;
+  font-size: clamp(27px, 4vw, 51px);
+  line-height: 1.08;
+}
+
+.event-card--acqua-sapone .event-card__body p {
+  max-width: 46ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+
+.event-card--acqua-sapone .btn {
+  margin-top: 4px;
+}
+
+.footer__management {
+  margin-bottom: 24px;
+}
+
+.footer__management p {
+  margin-bottom: 10px;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.footer__management img {
+  width: min(160px, 100%);
+  height: auto;
+}
+
 .acqua-sapone-art--store {
   position: absolute;
   inset: 0 0 96px;
@@ -88,6 +165,14 @@
 }
 
 @media (max-width: 760px) {
+  .events-grid .event-card--acqua-sapone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .event-card--acqua-sapone .event-card__img {
+    min-height: 180px;
+  }
+
   .acqua-sapone-layout {
     grid-template-columns: 1fr;
   }

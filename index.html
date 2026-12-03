@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/styles.css?v=7" />
-<link rel="stylesheet" href="css/acqua-sapone.css" />
+<link rel="stylesheet" href="css/acqua-sapone.css?v=2" />
 </head>
 <body>
 
@@ -87,6 +87,7 @@
         <a href="#negozi" class="btn btn--light">Scopri i Negozi</a>
         <a href="#eventi" class="btn btn--ghost-light">Guarda gli Eventi</a>
       </div>
+      <a href="#apertura-acqua-sapone" class="acqua-sapone-hero-link">Nuova apertura: Acqua &amp; Sapone <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
@@ -102,16 +103,16 @@
       <a href="#newsletter" class="btn btn--ghost-dark">Iscriviti alla Newsletter</a>
     </div>
     <div class="events-grid" id="eventiGrid">
-      <article class="event-card">
-        <div class="event-card__img acqua-sapone-art acqua-sapone-art--opening">
+      <article class="event-card event-card--acqua-sapone" id="apertura-acqua-sapone" aria-labelledby="titolo-apertura-acqua-sapone">
+        <div class="event-card__img acqua-sapone-art acqua-sapone-art--opening" aria-hidden="true">
           <div class="acqua-sapone-logo" aria-hidden="true"></div>
-          <span class="cat-tag">Nuova apertura</span>
         </div>
         <div class="event-card__body">
+          <span class="eyebrow-tag">Nuova apertura</span>
           <time class="date" datetime="2026-12-07">Lunedì 7 dicembre 2026</time>
-          <h3>Acqua &amp; Sapone apre a VentoForte</h3>
+          <h3 id="titolo-apertura-acqua-sapone">Acqua &amp; Sapone apre a VentoForte</h3>
           <p>Il giorno dell’apertura, un omaggio a tutti i clienti a fronte di un acquisto.</p>
-          <a href="apertura-acqua-sapone.html" class="btn btn--ghost-dark btn--sm">Scopri i dettagli <span aria-hidden="true">↗</span></a>
+          <a href="apertura-acqua-sapone.html" class="btn btn--dark">Scopri i dettagli <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>
@@ -457,6 +458,10 @@
   <div class="container footer__top">
     <div class="footer__col footer__brand">
       <img src="assets/logos/ventoforte-footer-icon.png" alt="Ventoforte" class="footer__logo" />
+      <div class="footer__management">
+        <p>Direzione e Gestioni Eventi Parco Commerciale:</p>
+        <img src="assets/logos/red-group-footer.svg" alt="Red Group" width="221" height="37" />
+      </div>
       <address>
         Via Ceraselle, 183<br />
         81059 Caianello (CE)<br />
