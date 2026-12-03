@@ -20,7 +20,7 @@
   background: linear-gradient(160deg, #e40076 0 74%, #009fd4 74%);
 }
 
-/* Richiamo e notizia in evidenza: solo nella home. */
+/* Richiamo e notizie in evidenza: solo nella home. */
 .acqua-sapone-hero-link {
   display: inline-flex;
   align-items: baseline;
@@ -32,52 +32,67 @@
   text-underline-offset: .22em;
 }
 
-.events-grid .event-card--acqua-sapone {
+.events-featured {
   display: grid;
   grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: inherit;
+}
+
+.events-grid .event-card--featured {
+  display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   border: 1px solid var(--line);
   box-shadow: 0 12px 32px rgb(19 18 17 / 8%);
   scroll-margin-top: 90px;
 }
 
-.event-card--acqua-sapone .event-card__img {
+.event-card--featured .event-card__img {
   height: auto;
   min-height: clamp(200px, 26vw, 350px);
   padding: clamp(20px, 4vw, 50px);
 }
 
-.event-card--acqua-sapone .acqua-sapone-logo {
+.event-card--featured .event-card__img > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-card--featured .acqua-sapone-logo {
   width: min(100%, 440px);
 }
 
-.event-card--acqua-sapone .event-card__body {
+.event-card--featured .event-card__body {
   justify-content: center;
   padding: clamp(22px, 4vw, 52px);
 }
 
-.event-card--acqua-sapone .eyebrow-tag {
+.event-card--featured .eyebrow-tag {
   margin-bottom: 0;
 }
 
-.event-card--acqua-sapone .date {
+.event-card--featured .date {
   color: var(--ink);
   font-size: 15px;
   font-weight: 700;
 }
 
-.event-card--acqua-sapone h3 {
+.event-card--featured h3 {
   flex: none;
   font-size: clamp(27px, 4vw, 51px);
   line-height: 1.08;
 }
 
-.event-card--acqua-sapone .event-card__body p {
+.event-card--featured .event-card__body p {
   max-width: 46ch;
   font-size: clamp(16px, 1.5vw, 19px);
 }
 
-.event-card--acqua-sapone .btn {
+.event-card--featured .btn {
   margin-top: 4px;
 }
 
@@ -90,6 +105,12 @@
   color: var(--white);
   font-size: 14px;
   font-weight: 600;
+}
+
+.footer__management a {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
 }
 
 .footer__management img {
@@ -165,11 +186,12 @@
 }
 
 @media (max-width: 760px) {
-  .events-grid .event-card--acqua-sapone {
+  .events-grid .event-card--featured {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 180px auto;
   }
 
-  .event-card--acqua-sapone .event-card__img {
+  .event-card--featured .event-card__img {
     min-height: 180px;
   }
 
