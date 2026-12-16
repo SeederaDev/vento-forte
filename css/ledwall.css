@@ -1,0 +1,94 @@
+/* La notizia ha una riga propria, indipendente dalle due schede già in evidenza. */
+.ledwall-card {
+  grid-column: 1 / -1;
+}
+
+.ledwall-card .event-card__img {
+  min-height: clamp(310px, 31vw, 420px);
+  padding: 0;
+}
+
+.ledwall-card .event-card__img > img {
+  object-position: 70% center;
+}
+
+.ledwall-card .event-card__body {
+  padding: clamp(22px, 3vw, 44px);
+}
+
+.ledwall-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-weight: 600;
+}
+
+.ledwall-meta .eyebrow-tag {
+  margin-bottom: 0;
+}
+
+.ledwall-news {
+  padding-block: clamp(32px, 5vw, 72px);
+}
+
+.ledwall-news .container {
+  max-width: 1160px;
+}
+
+.ledwall-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-weight: 600;
+}
+
+.ledwall-back:hover, .ledwall-intro a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.ledwall-news h1 {
+  max-width: 21ch;
+  margin-block: 18px 22px;
+  font-size: clamp(38px, 5.4vw, 72px);
+  text-wrap: balance;
+}
+
+.ledwall-intro, .ledwall-copy {
+  max-width: 72ch;
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.55;
+  margin-bottom: 26px;
+}
+
+.ledwall-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  margin-block: clamp(26px, 3.5vw, 44px);
+}
+
+.ledwall-photos img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.ledwall-photos figcaption {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+@media (max-width: 960px) {
+  .events-grid .ledwall-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .ledwall-card .event-card__img {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+  }
+}

@@ -1,14 +1,9 @@
 /* City Plaza clone — interactions */
-/* ---------- orari del parco durante le festività ---------- */
+/* ---------- Festività 2026/27, ora italiana ---------- */
 (() => {
-  const oggi = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Rome',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).formatToParts(new Date());
-  const parti = Object.fromEntries(oggi.map(({ type, value }) => [type, value]));
-  const data = `${parti.year}-${parti.month}-${parti.day}`;
+  const dataRoma = new Intl.DateTimeFormat('it-IT', {
+    timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
   // Mantieni queste date allineate all'avviso statico nella home.
   const giorniConOrariSpeciali = {
     '2026-12-24': 'Oggi: 9:00–19:00',
@@ -18,17 +13,39 @@
   };
   const orari = document.querySelector('[data-orari-centro]');
   const avviso = document.getElementById('orari-festivi');
-  if (data > '2027-01-01') {
-    if (avviso) avviso.hidden = true;
+  const orariOrdinari = orari?.textContent;
+  const linkOrdinario = orari?.getAttribute('href');
+  let timer;
+
+  function aggiornaFestivita() {
+    clearTimeout(timer);
+    const parti = dataRoma.formatToParts(new Date());
+    const { year, month, day } = Object.fromEntries(parti.map(({ type, value }) => [type, value]));
+    const data = `${year}-${month}-${day}`;
+    const feste = data >= '2026-12-01' && data < '2027-01-07';
+    const mostraOrari = feste && data < '2027-01-02';
+    document.documentElement.classList.toggle('feste', feste);
+    if (avviso) avviso.hidden = !mostraOrari;
     if (orari) {
-      orari.textContent = 'Orari ordinari 9:00–20:30';
-      orari.href = avviso ? '#orari-centro' : 'index.html#orari-centro';
+      const speciale = giorniConOrariSpeciali[data];
+      orari.textContent = mostraOrari ? speciale || `${orariOrdinari} · Festività` : orariOrdinari;
+      orari.href = mostraOrari ? linkOrdinario.replace('#orari-centro', '#orari-festivi') : linkOrdinario;
+      if (speciale === 'Oggi: parco chiuso') orari.dataset.stato = 'chiuso';
+      else delete orari.dataset.stato;
     }
-  } else if (orari && giorniConOrariSpeciali[data]) {
-    const testo = giorniConOrariSpeciali[data];
-    orari.textContent = testo;
-    if (testo === 'Oggi: parco chiuso') orari.dataset.stato = 'chiuso';
+
+    // Durante queste feste Roma è in ora solare. Aggiorna anche le pagine lasciate aperte.
+    if (feste) {
+      const domani = Date.parse(`${data}T00:00:00+01:00`) + 86400000;
+      timer = setTimeout(aggiornaFestivita, domani - Date.now());
+    }
   }
+
+  aggiornaFestivita();
+  window.addEventListener('pageshow', (e) => { if (e.persisted) aggiornaFestivita(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) aggiornaFestivita();
+  });
 })();
 
 (function () {

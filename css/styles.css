@@ -150,6 +150,41 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .hero__title{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,6.2vw,90px);line-height:1.04;letter-spacing:-.01em;margin-bottom:32px}
 .hero__buttons{display:flex;gap:14px;flex-wrap:wrap}
 
+/* ===================== FESTE 2026/27 ===================== */
+html:not(.feste) .solo-feste, .feste .solo-classico{display:none}
+.feste .topbar{background:#102e50;color:#fff;text-align:center}
+.feste .topbar__dot, .feste .topbar__inner::after{
+  content:"";flex:0 0 14px;height:16px;background:#ffe19b;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+.feste .topbar__hours[data-stato="chiuso"]{background:#ffe5a7;color:#102e50}
+.feste .holiday-hours{background:#fff8eb;color:#102e50}
+.feste .holiday-hours__closed{background:#932337}
+.feste .hero__overlay{
+  background:linear-gradient(90deg,rgba(5,24,49,.86),rgba(8,28,58,.38) 57%,rgba(7,29,53,.16)),
+             linear-gradient(180deg,rgba(3,21,47,.68),transparent 45%);
+}
+.feste .hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url('../assets/img/addobbi-feste.svg') right 6% top / min(34%,400px) auto no-repeat,
+             url('../assets/img/luci-feste.svg') center top / 320px auto repeat-x;
+}
+.feste .hero__eyebrow{color:#ffe4a4}
+@media (max-width:760px){
+  .feste .topbar__inner{padding-inline:12px;gap:6px}
+  .feste .hero__overlay{background:linear-gradient(90deg,rgba(5,24,49,.86),rgba(8,28,58,.49))}
+  .feste .hero__eyebrow{text-shadow:0 1px 5px #06192f}
+  .feste .hero::after{
+    background-size:160px auto,230px auto;
+    background-position:right 12px top,center top;
+  }
+}
+@media (max-width:400px){
+  .feste .holiday-hours__inner{padding-inline:16px}
+  .feste .holiday-hours__grid li{padding:9px}
+  .feste .holiday-hours__grid strong{font-size:14px}
+}
+
 /* ===================== STATS ===================== */
 .stats{padding:96px 0 110px}
 .stats__inner{
