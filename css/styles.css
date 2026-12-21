@@ -472,6 +472,14 @@ html:not(.feste) .solo-feste, .feste .solo-classico{display:none}
 .footer__wordmark .dot{color:var(--yellow);font-style:normal}
 .footer__bottom{border-top:1px solid var(--line-light);margin-top:10px;padding:22px 0}
 .footer__bottom .container{font-size:14px;color:rgba(255,255,255,.55);text-align:right}
+.footer__credits{margin-top:6px;padding-inline:16px;text-align:center;font-size:14px}
+.footer__credits span{display:inline-block}
+.footer__credits a{color:var(--yellow);text-decoration:underline;text-underline-offset:.2em}
+.footer__credits a:hover,.footer__credits a:focus-visible{color:var(--white)}
+@media(max-width:680px){
+  /* Lascia spazio al pulsante Torna su. */
+  .footer__credits{padding-bottom:60px}
+}
 
 /* ===================== BACK TO TOP ===================== */
 .to-top{position:fixed;right:26px;bottom:26px;width:48px;height:48px;border-radius:14px;background:var(--yellow);color:var(--ink);display:flex;align-items:center;justify-content:center;z-index:150;opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;box-shadow:0 8px 22px rgba(0,0,0,.18)}
